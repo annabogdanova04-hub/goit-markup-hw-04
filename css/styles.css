@@ -7,6 +7,8 @@
     --light: #F4F4FD;
     --white-background: #FFFFFF;
     --accent: #E7E9FC;
+    --success: #31D0AA;
+    --subtle-text: #8E8F99;
 }
 
 /* ==================== RESET ==================== */
@@ -123,11 +125,28 @@ button {
     padding: 24px 0;
     font-weight: 500;
     color: var(--dark);
+    position: relative;
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-link:hover,
 .nav-link:focus {
     color: var(--pressed-state);
+}
+
+.nav-link.current {
+    color: var(--pressed-state);
+}
+
+.nav-link.current::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 4px;
+    background-color: var(--pressed-state);
+    border-radius: 2px;
 }
 
 .contacts {
@@ -141,6 +160,7 @@ button {
 
 .contacts-link {
     color: var(--text);
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .contacts-link:hover,
@@ -151,6 +171,12 @@ button {
 /* ==================== HERO ==================== */
 .hero {
     background-color: var(--dark);
+    background-image: linear-gradient(rgba(46, 47, 66, 0.7), rgba(46, 47, 66, 0.7)), url(../images/hero-bg.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    max-width: 1440px;
+    margin: 0 auto;
     padding: 188px 0;
 }
 
@@ -177,6 +203,7 @@ button {
     display: block;
     margin: 0 auto;
     min-width: 169px;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hero-button:hover,
@@ -192,6 +219,21 @@ button {
 
 .features-item {
     flex-basis: calc((100% - 72px) / 4);
+}
+
+.features-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 112px;
+    background-color: var(--light);
+    border: 1px solid var(--subtle-text);
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.features-icon {
+    fill: var(--dark);
 }
 
 .features-title {
@@ -231,6 +273,9 @@ button {
     background-color: var(--white-background);
     border-radius: 0 0 4px 4px;
     flex-basis: calc((100% - 72px) / 4);
+    box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08),
+        0px 1px 1px rgba(46, 47, 66, 0.16),
+        0px 2px 1px rgba(46, 47, 66, 0.08);
 }
 
 .team-content {
@@ -250,6 +295,34 @@ button {
 .team-position {
     color: var(--text);
     text-align: center;
+    margin-bottom: 8px;
+}
+
+/* ==================== SOCIAL LINKS ==================== */
+.social-list {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-brand);
+    border-radius: 50%;
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-link:hover,
+.social-link:focus {
+    background-color: var(--pressed-state);
+}
+
+.social-icon {
+    fill: var(--light);
 }
 
 /* ==================== PORTFOLIO ==================== */
@@ -261,6 +334,35 @@ button {
 
 .portfolio-item {
     flex-basis: calc((100% - 48px) / 3);
+    transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-item:hover {
+    box-shadow: 0px 1px 6px rgba(46, 47, 66, 0.08),
+        0px 1px 1px rgba(46, 47, 66, 0.16),
+        0px 2px 1px rgba(46, 47, 66, 0.08);
+}
+
+.portfolio-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-brand);
+    color: var(--light);
+    padding: 40px 32px;
+    transform: translateY(100%);
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    transform: translateY(0);
 }
 
 .portfolio-content {
@@ -288,7 +390,13 @@ button {
     padding: 100px 0;
 }
 
-.footer .logo {
+.footer-container {
+    display: flex;
+    align-items: baseline;
+    gap: 120px;
+}
+
+.footer-logo {
     display: inline-block;
     margin-bottom: 16px;
 }
@@ -300,4 +408,23 @@ button {
 .footer-text {
     color: var(--light);
     max-width: 264px;
+}
+
+.footer-social-title {
+    font-weight: 500;
+    color: var(--white-background);
+    margin-bottom: 16px;
+}
+
+.footer-social-list {
+    gap: 16px;
+}
+
+.footer-social-link {
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus {
+    background-color: var(--success);
 }
